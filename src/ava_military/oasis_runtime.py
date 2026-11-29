@@ -185,6 +185,7 @@ class OasisRuntime:
                 os.chmod(self.config.workspace, 0o700)
             self.config.socket_path.parent.mkdir(parents=True, exist_ok=True)
             self._write_session()
+            self._bind_ipc()
             self._probe_all()
             self.phase = Phase.READY
         except Exception:
@@ -200,6 +201,21 @@ class OasisRuntime:
     def _remove_session(self) -> None:
         try: self._token_path.unlink()
         except FileNotFoundError: pass
+
+    def _bind_ipc(self) -> None:
+        # Bind before READY so readiness includes an operational local endpoint.
+        # Windows is deliberately fail-closed until a restrictive named-pipe
+        # security descriptor can be applied and independently verified.
+        if os.name == "nt":
+            raise RuntimeError("Windows named-pipe ACL binding is not implemented; refusing insecure fallback")
+        try: self.config.socket_path.unlink()
+        except FileNotFoundError: pass
+        server = socket.socket(socket.AF_UNIX, socket.SOCK_STREAM)
+        server.bind(str(self.config.socket_path))
+        os.chmod(self.config.socket_path, 0o600)
+        server.listen(8)
+        server.settimeout(0.5)
+        self._server = server
 
     def _probe_all(self) -> None:
         for component in tuple(self.health.components.values()):
@@ -220,16 +236,9 @@ class OasisRuntime:
     def serve(self) -> None:
         if self.phase is not Phase.READY:
             raise RuntimeError("runtime is not READY")
-        if os.name == "nt":
-            raise RuntimeError("Windows named-pipe ACL binding is not implemented; refusing insecure fallback")
-        try: self.config.socket_path.unlink()
-        except FileNotFoundError: pass
-        server = socket.socket(socket.AF_UNIX, socket.SOCK_STREAM)
-        self._server = server
-        server.bind(str(self.config.socket_path))
-        os.chmod(self.config.socket_path, 0o600)
-        server.listen(8)
-        server.settimeout(0.5)
+        server = self._server
+        if server is None:
+            raise RuntimeError("IPC endpoint was not bound during bootstrap")
         try:
             while not self._stop.is_set():
                 try: conn, _ = server.accept()
