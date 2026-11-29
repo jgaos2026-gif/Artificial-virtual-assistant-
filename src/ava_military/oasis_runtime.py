@@ -228,9 +228,9 @@ class OasisRuntime:
         if action == "health.read":
             return {"ok": True, "phase": self.phase.value,
                     "identity": self.identity, "health": self.health.snapshot()}
-        if action == "runtime.stop":
-            self._stop.set()
-            return {"ok": True, "phase": Phase.STOPPING.value}
+        # Shutdown is intentionally not exposed through the health-read
+        # credential. A separate supervisor-control principal is not yet
+        # implemented, so all remote control actions fail closed.
         return {"ok": False, "error": "ACTION_NOT_REGISTERED"}
 
     def serve(self) -> None:
