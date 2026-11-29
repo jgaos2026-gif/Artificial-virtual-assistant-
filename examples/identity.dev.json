@@ -1,0 +1,8 @@
+{
+  "schema_version": 1,
+  "identity_id": "ava-development-instance",
+  "epoch": 1,
+  "lineage_reference": "local-development-lineage",
+  "verification_key_reference": null,
+  "capabilities": []
+}
