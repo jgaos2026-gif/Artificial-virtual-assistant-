@@ -1,0 +1,9 @@
+{
+  "identity_path": "./identity.dev.json",
+  "policy_path": "./policy.dev.json",
+  "workspace": "./runtime-state",
+  "mode": "STRICT_OFFLINE",
+  "probe_timeout_seconds": 2,
+  "probe_max_age_seconds": 10,
+  "socket_path": "./runtime-state/oasis.sock"
+}
