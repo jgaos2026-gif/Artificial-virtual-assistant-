@@ -53,12 +53,13 @@ A Windows PowerShell and Linux shell installer is available in [scripts](scripts
 4. [Assurance and test plan](docs/assurance/ASSURANCE_PLAN.md)
 5. [AVA v1 Definition-of-Done traceability](docs/assurance/AVA_V1_DEFINITION_OF_DONE_TRACEABILITY.md)
 6. [Military evaluation roadmap](docs/roadmap/MILITARY_EVALUATION_ROADMAP.md)
-7. [Evidence register](docs/evidence/EVIDENCE_REGISTER.md)
-8. [Decisions and open questions](docs/governance/DECISIONS_AND_OPEN_QUESTIONS.md)
-9. [Engineering terminology standard](docs/engineering/TERMINOLOGY_STANDARD.md)
-10. [Installation and hardening readiness](docs/engineering/INSTALLATION_READINESS.md)
-11. [Development workstation and infrastructure stack](docs/engineering/DEVELOPMENT_STACK.md)
-12. [Multi-platform and Linux distribution compatibility](docs/engineering/PLATFORM_COMPATIBILITY.md)
+7. [Military capability and SBIR/STTR research map](docs/roadmap/MILITARY_CAPABILITY_AND_SBIR_STTR_RESEARCH_MAP.md)
+8. [Evidence register](docs/evidence/EVIDENCE_REGISTER.md)
+9. [Decisions and open questions](docs/governance/DECISIONS_AND_OPEN_QUESTIONS.md)
+10. [Engineering terminology standard](docs/engineering/TERMINOLOGY_STANDARD.md)
+11. [Installation and hardening readiness](docs/engineering/INSTALLATION_READINESS.md)
+12. [Development workstation and infrastructure stack](docs/engineering/DEVELOPMENT_STACK.md)
+13. [Multi-platform and Linux distribution compatibility](docs/engineering/PLATFORM_COMPATIBILITY.md)
 
 ## Safety and use restrictions
 
